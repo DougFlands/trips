@@ -13,7 +13,7 @@ export function FoodList() {
       </TabsList>
       {foodAreas.map((city) => (
         <TabsContent key={city} value={city}>
-          {city === "新千岁机场" && <p className="mb-4 text-sm leading-7 text-muted-foreground">机场吃喝与伴手礼候选，来自两篇旅行笔记。原帖跨抵达和返程两段体验；先确认航站楼、楼层及安检前后区域，另留值机安检时间。</p>}
+          {city === "新千岁机场" && <p className="mb-4 text-sm leading-7 text-muted-foreground">以下为新千岁机场的美食与伴手礼候选，整理自两篇旅行笔记（涵盖抵达与返程体验）。逛买前请先确认所在航站楼、楼层以及在安检前还是安检后，并为值机和安检留足时间。</p>}
           <div key={city} role="region" aria-label={`${city}美食列表，可滚动`} tabIndex={0} className="h-[min(60vh,32rem)] overflow-y-auto overscroll-y-contain rounded-lg border border-border bg-card px-4 [scrollbar-gutter:stable] focus-visible:outline-2 focus-visible:outline-primary sm:px-6">
             <ul className="divide-y divide-dashed divide-border">
               {foodPlaces.filter((place) => place.city === city).sort((a, b) => (b.tabelogScore ?? 0) - (a.tabelogScore ?? 0)).map((place) => (
@@ -25,9 +25,9 @@ export function FoodList() {
                     </h3>
                     <p className="text-sm leading-7">{place.description}</p>
                     {place.tabelogScore !== undefined && place.tabelogUrl && <a href={place.tabelogUrl} target="_blank" rel="noreferrer" title={`在 Tabelog 查看${place.name}（评分核对于 2026-11-20，新窗口打开）`} className="w-fit max-w-full truncate text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
-                      Tabelog：{place.tabelogScore.toFixed(2)} ↗
+                      Tabelog 评分：{place.tabelogScore.toFixed(2)} ↗
                     </a>}
-                    {city === "新千岁机场" && <a href={foodSources[place.source].url} target="_blank" rel="noreferrer" className="w-fit text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">来源：{foodSources[place.source].title} ↗</a>}
+                    {city === "新千岁机场" && <a href={foodSources[place.source].url} target="_blank" rel="noreferrer" className="w-fit text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">参考笔记：{foodSources[place.source].title} ↗</a>}
                   </li>
               ))}
             </ul>
