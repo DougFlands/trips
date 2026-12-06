@@ -164,6 +164,18 @@ export function deleteRow(table: TableData, rowId: string): TableData {
   return { ...table, rows: table.rows.filter(row => row.id !== rowId) };
 }
 
+export function deleteColumn(table: TableData, columnId: string): TableData {
+  if (!table.columns.some(column => column.id === columnId)) return table;
+  if (table.columns.length <= 1) throw new Error("至少保留 1 列，无法删除最后一列。");
+  const columns = table.columns.filter(column => column.id !== columnId);
+  const rows = table.rows.map(row => {
+    if (!Object.hasOwn(row.cells, columnId)) return row;
+    const { [columnId]: _, ...cells } = row.cells;
+    return { ...row, cells };
+  });
+  return { ...table, columns, rows };
+}
+
 export function reorderColumns(table: TableData, activeId: string, overId: string): TableData {
   const from = table.columns.findIndex(column => column.id === activeId), to = table.columns.findIndex(column => column.id === overId);
   if (from < 0 || to < 0 || from === to) return table;

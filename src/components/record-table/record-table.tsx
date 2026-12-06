@@ -14,7 +14,7 @@ import { CellDisplay, CellEditor } from "./cell-editor";
 import { ColumnPopover } from "./column-popover";
 import { ColumnHeader } from "./column-header";
 import { useTableEditing } from "./use-table-editing";
-import { configureColumn, DEFAULT_COLUMN_WIDTH, deleteRow, emptyCell, FIELD_TYPES, isTableData, MAX_COLUMNS,
+import { configureColumn, DEFAULT_COLUMN_WIDTH, deleteColumn, deleteRow, emptyCell, FIELD_TYPES, isTableData, MAX_COLUMNS,
   MAX_COLUMN_WIDTH, MIN_COLUMN_WIDTH, MAX_ROWS, reorderColumns, reorderRows, resizeColumns } from "../../lib/table-data";
 import type { TableColumn, TableData, TableRow } from "../../lib/table-data";
 import { MAX_DOCUMENT_BYTES } from "../../lib/synced-document";
@@ -84,7 +84,9 @@ export function RecordTable({ value, onChange, readOnly = false, onEditingChange
       header: () => <div className="flex items-start justify-between gap-1 py-2">
         <div className="min-w-0"><span className="block whitespace-pre-wrap break-words">{column.name}</span><span className="text-xs font-normal text-muted-foreground">{FIELD_TYPES[column.type]}</span></div>
         {!readOnly && <ColumnPopover column={column} open={configuring?.id === column.id}
-          onOpenChange={open => setConfiguring(open ? column : null)} onSave={next => emit(configureColumn(value, next))}>
+          onOpenChange={open => setConfiguring(open ? column : null)} onSave={next => emit(configureColumn(value, next))}
+          canDelete={value.columns.length > 1}
+          onDelete={() => { editing.selectionRef.current?.clearSelection(); emit(deleteColumn(value, column.id)); }}>
           <Button type="button" variant="ghost" size="icon-xs" aria-label={`设置字段 ${column.name}`}
             disabled={busy && configuring?.id !== column.id}><Settings2 /></Button>
         </ColumnPopover>}

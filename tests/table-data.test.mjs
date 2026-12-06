@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isStoredTable, isTableData, upgradeTable, configureColumn, deleteRow, reorderRows, reorderColumns, resizeColumns, parseCell, isCellValue, FIELD_TYPES } from "../src/lib/table-data.ts";
+import { isStoredTable, isTableData, upgradeTable, configureColumn, deleteColumn, deleteRow, reorderRows, reorderColumns, resizeColumns, parseCell, isCellValue, FIELD_TYPES } from "../src/lib/table-data.ts";
 
 const legacy = () => ({ schemaVersion: 1, columns: [{ id: "notes", name: "备注" }], rows: [
   { id: "a", cells: { notes: "第一行\n第二行" } }, { id: "b", cells: { notes: "" } }, { id: "c", cells: {} },
@@ -52,6 +52,19 @@ test("deleteRow removes only the targeted row without mutating columns or remain
   assert.deepEqual(old.rows.map(row => row.id), ["a", "b", "c"]);
   assert.ok(isTableData(removed));
   assert.equal(deleteRow(old, "missing"), old);
+});
+test("deleteColumn removes the column and its cell values, keeping at least one column", () => {
+  const base = upgradeTable(legacy());
+  assert.throws(() => deleteColumn(base, "notes"), /至少保留 1 列/);
+  const twoCols = configureColumn(base, { id: "amount", name: "金额", type: "number", width: 200 });
+  const populated = { ...twoCols, rows: twoCols.rows.map((row, index) => ({ ...row, cells: { ...row.cells, amount: index } })) };
+  const removed = deleteColumn(populated, "notes");
+  assert.deepEqual(removed.columns.map(column => column.id), ["amount"]);
+  assert.equal(removed.columns[0].width, 200);
+  assert.ok(removed.rows.every(row => !Object.hasOwn(row.cells, "notes")));
+  assert.deepEqual(removed.rows.map(row => row.cells.amount), [0, 1, 2]);
+  assert.ok(isTableData(removed));
+  assert.equal(deleteColumn(populated, "missing"), populated);
 });
 test("schema boundaries reject duplicate IDs, orphan values and excessive choices", () => {
   const table = upgradeTable(legacy());
