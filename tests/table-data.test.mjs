@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isStoredTable, isTableData, upgradeTable, configureColumn, reorderRows, reorderColumns, resizeColumns, parseCell, isCellValue, FIELD_TYPES } from "../src/lib/table-data.ts";
+import { isStoredTable, isTableData, upgradeTable, configureColumn, deleteRow, reorderRows, reorderColumns, resizeColumns, parseCell, isCellValue, FIELD_TYPES } from "../src/lib/table-data.ts";
 
 const legacy = () => ({ schemaVersion: 1, columns: [{ id: "notes", name: "备注" }], rows: [
   { id: "a", cells: { notes: "第一行\n第二行" } }, { id: "b", cells: { notes: "" } }, { id: "c", cells: {} },
@@ -43,6 +43,15 @@ test("row moves keep all values and stable IDs, including variable height rows",
   assert.deepEqual(moved.rows.map(row => row.id), ["b", "c", "a"]);
   assert.deepEqual(moved.rows[2], old.rows[0]); assert.deepEqual(old.rows.map(row => row.id), ["a", "b", "c"]);
   assert.equal(reorderRows(old, "missing", "a"), old); assert.equal(reorderRows(old, "a", "a"), old);
+});
+test("deleteRow removes only the targeted row without mutating columns or remaining rows", () => {
+  const old = upgradeTable(legacy()), removed = deleteRow(old, "b");
+  assert.deepEqual(removed.rows.map(row => row.id), ["a", "c"]);
+  assert.equal(removed.columns, old.columns);
+  assert.equal(removed.rows[0], old.rows[0]); assert.equal(removed.rows[1], old.rows[2]);
+  assert.deepEqual(old.rows.map(row => row.id), ["a", "b", "c"]);
+  assert.ok(isTableData(removed));
+  assert.equal(deleteRow(old, "missing"), old);
 });
 test("schema boundaries reject duplicate IDs, orphan values and excessive choices", () => {
   const table = upgradeTable(legacy());

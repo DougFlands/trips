@@ -158,6 +158,12 @@ export function reorderRows(table: TableData, activeId: string, overId: string):
   return { ...table, rows };
 }
 
+export function deleteRow(table: TableData, rowId: string): TableData {
+  const index = table.rows.findIndex(row => row.id === rowId);
+  if (index < 0) return table;
+  return { ...table, rows: table.rows.filter(row => row.id !== rowId) };
+}
+
 export function reorderColumns(table: TableData, activeId: string, overId: string): TableData {
   const from = table.columns.findIndex(column => column.id === activeId), to = table.columns.findIndex(column => column.id === overId);
   if (from < 0 || to < 0 || from === to) return table;
