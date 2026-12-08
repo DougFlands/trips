@@ -52,12 +52,12 @@ const routeQa = [
   },
   {
     question: "去小樽这两晚，能把大行李箱留在札幌吗？",
-    answer: "建议把 2月2日–4日和 2月7日的札幌住宿订在同一家酒店，并提前确认是否支持跨两晚寄存大箱；确认可行的话，去小樽只需背两晚换洗小包。如果不能跨晚寄存，2月5日就带大箱直达小樽、取消朝里短停；2月7日也先回札幌酒店放箱，再改乘地铁往返白色恋人公园。",
+    answer: "提前问札幌酒店能否在 2月5日退房后寄存到 2月7日。能寄存就带小包去小樽，7日游园后回酒店取箱，再去千岁。若酒店无法寄存，5日带大箱直达小樽，取消朝里短停。7日先到札幌站存箱再去游园，傍晚取箱后乘 JR 去千岁。",
     sources: ["N10"],
   },
   {
     question: "2月7日怎么顺路去白色恋人公园？哪些车不停站？",
-    answer: "从小樽站乘 08:55 普通列车 149M，约 09:32 在「发寒站（発寒）」下车，再打车去白色恋人公园（每车单程预算 ¥1,000–1,800）；如果叫车报价超过 ¥3,000 或站前无车，就改乘 JR 到札幌站，再换地铁经大通到宫之泽站，游园顺延。游玩结束后，从宫之泽站乘地铁到西11丁目，步行到中央区役所前换市电回西线9条酒店。务必注意：09:22 快速 Airport 52号不停发寒，09:33 快速 Airport 31号不停朝里。",
+    answer: "从小樽站乘 08:55 普通列车 149M，约 09:32 在「发寒站（発寒）」下车，打车去白色恋人公园（每车单程 ¥1,000–1,800）。若报价超过 ¥3,000、站前无车或需要先存大箱，就坐到札幌站，再换地铁经大通到宫之泽，游园顺延。游玩后回札幌取箱，傍晚从札幌站乘 JR 到千岁站。09:22 快速 Airport 52号不停发寒。",
     sources: ["N17", "N19", "N30", "N31"],
   },
   {
@@ -172,7 +172,7 @@ export function HokkaidoWinterPage({ trip }: { trip: Trip }) {
               <p className="mb-5 flex items-center gap-3 font-mono text-xs tracking-[.16em] text-primary"><span className="h-px w-8 bg-primary" />HOKKAIDO / WINTER 2027</p>
               <h1 className="text-[clamp(2.3rem,5vw,3.6rem)] font-semibold leading-[1.2] tracking-tight">北海道<br /><span className="font-serif text-primary">冬季慢游</span></h1>
               <p className="mt-5 font-mono text-sm tracking-wider">{trip.fullDateRange}</p>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">转场日约 7:00 起床 · 游玩日 8:30–9:00 出发 · 抵达当晚住千岁</p>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">转场日约 7:00 起床 · 游玩日 8:30–9:00 出发 · 首晚和返程前一晚住千岁站附近</p>
             </div>
             <WinterPostcard />
           </div>
@@ -183,7 +183,7 @@ export function HokkaidoWinterPage({ trip }: { trip: Trip }) {
         </header>
 
         <div className="my-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs sm:my-10 sm:gap-x-5 sm:text-sm" aria-label="城市路线">
-          <span>千岁</span><span aria-hidden="true" className="text-primary">→</span><span>函馆</span><span aria-hidden="true" className="text-primary">→</span><span>札幌（含洞爷湖·登别·支笏湖一日游）</span><span aria-hidden="true" className="text-primary">→</span><span>朝里·小樽</span><span aria-hidden="true" className="text-primary">→</span><span>白色恋人·札幌</span>
+          <span>千岁</span><span aria-hidden="true" className="text-primary">→</span><span>函馆</span><span aria-hidden="true" className="text-primary">→</span><span>札幌（含洞爷湖·登别·支笏湖一日游）</span><span aria-hidden="true" className="text-primary">→</span><span>朝里·小樽</span><span aria-hidden="true" className="text-primary">→</span><span>白色恋人·札幌</span><span aria-hidden="true" className="text-primary">→</span><span>千岁·新千岁机场</span>
         </div>
 
         <section id="itinerary" aria-labelledby="itinerary-heading">
@@ -198,7 +198,7 @@ export function HokkaidoWinterPage({ trip }: { trip: Trip }) {
                       <Badge variant="outline">{day.city} · {day.pace}</Badge>
                     </div>
                     <CardTitle><h3>{day.title}</h3></CardTitle>
-                    <CardDescription>{day.stay ? `住${day.stay} · ${stayAreas[day.stay]}` : "住宿按实际航班安排"}</CardDescription>
+                    <CardDescription>{day.stay ? `住${day.stay} · ${stayAreas[day.stay]}` : "按航班安排"}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <ol className="flex flex-col gap-3">
