@@ -303,7 +303,7 @@ export function HokkaidoWinterPage({ trip }: { trip: Trip }) {
         </section>
 
         <section id="food" aria-labelledby="food-heading" className="mt-14 scroll-mt-24 sm:mt-20">
-          <SectionHeading number="03" title="吃点什么" id="food-heading" description="按城市与机场分类查找 · 列表区域内可独立滚动 · 口味评价整理自原分享者体验" />
+          <SectionHeading number="03" title="吃点什么" id="food-heading" description="按城市与机场分类查找 · 可核验门店均已按 Tabelog ≥ 3.4 筛选 · 部分门店附人均预算（日元）" />
           <FoodList />
         </section>
 

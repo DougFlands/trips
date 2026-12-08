@@ -4,7 +4,7 @@ import { foodAreas, foodPlaces, foodSources } from "./food";
 export function FoodList() {
   return (
     <Tabs defaultValue="札幌" className="mt-6 gap-5">
-      <TabsList variant="line" className="w-full max-w-lg" aria-label="美食所在区域">
+      <TabsList variant="line" className="grid w-full max-w-2xl grid-cols-3 gap-y-2 group-data-[orientation=horizontal]/tabs:h-auto sm:grid-cols-6" aria-label="美食所在区域">
         {foodAreas.map((city) => (
           <TabsTrigger key={city} value={city}>
             {city}<span className="font-mono text-xs">{foodPlaces.filter((place) => place.city === city).length}</span>
@@ -24,10 +24,10 @@ export function FoodList() {
                       </a> : place.name}
                     </h3>
                     <p className="text-sm leading-7">{place.description}</p>
-                    {place.tabelogScore !== undefined && place.tabelogUrl && <a href={place.tabelogUrl} target="_blank" rel="noreferrer" title={`在 Tabelog 查看${place.name}（评分核对于 2026-11-20，新窗口打开）`} className="w-fit max-w-full truncate text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
+                    {place.tabelogScore !== undefined && place.tabelogUrl && <a href={place.tabelogUrl} target="_blank" rel="noreferrer" title={`在 Tabelog 查看${place.name}（评分核对于 ${place.tabelogCheckedAt ?? "2026-11-30"}，新窗口打开）`} className="w-fit max-w-full truncate text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
                       Tabelog 评分：{place.tabelogScore.toFixed(2)} ↗
                     </a>}
-                    {city === "新千岁机场" && <a href={foodSources[place.source].url} target="_blank" rel="noreferrer" className="w-fit text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">参考笔记：{foodSources[place.source].title} ↗</a>}
+                    {city === "新千岁机场" && place.source && <a href={foodSources[place.source].url} target="_blank" rel="noreferrer" className="w-fit text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">参考笔记：{foodSources[place.source].title} ↗</a>}
                   </li>
               ))}
             </ul>
