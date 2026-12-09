@@ -634,6 +634,8 @@ export const sources: Source[] = [
   {"sourceId": "R38", "group": "candidate-research", "title": "新千岁空港温泉过夜要三思", "url": "https://www.xiaohongshu.com/explore/693c1359000000001e000deb", "collectedAt": "2026-11-20"},
   {"sourceId": "O26", "group": "official", "title": "机场温泉FAQ", "url": "https://www.new-chitose-airport-onsen.com/faq/", "collectedAt": "2026-11-20"},
   {"sourceId": "O27", "group": "official", "title": "机场温泉官网", "url": "https://www.new-chitose-airport-onsen.com/", "collectedAt": "2026-11-20"},
+  {"sourceId": "O28", "group": "official", "title": "Otaru Next 100：2027小樽雪灯之路「世界汤品美食节」官方公告", "url": "https://otaru-canal.jp/100th/world-soup-2027-announcement/", "collectedAt": "2026-12-09"},
+  {"sourceId": "O29", "group": "official", "title": "おたるポートスクエア（小樽港口广场）：位置与交通", "url": "https://otaruportsquare.jp/access/", "collectedAt": "2026-12-09"},
   {"sourceId": "R39", "group": "candidate-research", "title": "札幌T38观景台", "url": "https://www.xiaohongshu.com/explore/694aa4c0000000001d03a2c2", "collectedAt": "2026-11-20"},
   {"sourceId": "R40", "group": "candidate-research", "title": "札幌大通公园电视塔🗼一定要登顶！", "url": "https://www.xiaohongshu.com/explore/679f1a5f000000001801acf3", "collectedAt": "2026-11-20"}
 ];
